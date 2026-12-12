@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Townland (a guided visit)</title>
+  <meta name="description" content="A short, guided visit with a made-up family, showing three ideas from Townland, a home app for autistic adults and the people they live with.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="townland.css">
+</head>
+<body>
+  <a class="skip-link" href="#visit">Skip to the visit</a>
+
+  <!-- The top of the page: the name, a quick hello, and the hills -->
+  <header class="top">
+    <div class="top-words">
+      <p class="brand"><img src="favicon.svg" alt="" width="28" height="28"> Townland</p>
+      <h1>A guided visit with the Reillys</h1>
+      <p class="hello">Townland is a home app I designed for autistic adults and the people they share a home with. This short visit shows three ideas from it, using a made-up family. It's a demo, not the real app... the real one stays private at home.</p>
+    </div>
+    <svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="hill-far" d="M0 70 C160 30 300 40 430 62 C560 84 700 28 860 40 C1000 50 1100 70 1200 58 V120 H0 Z"/>
+      <path class="hill-mid" d="M0 92 C140 66 280 70 420 86 C580 104 720 66 880 74 C1030 82 1120 96 1200 90 V120 H0 Z"/>
+      <path class="wall" d="M0 104 C200 96 380 100 600 104 S1000 100 1200 98" fill="none" stroke-width="3" stroke-dasharray="7 5"/>
+      <g class="cottage" transform="translate(880 50)">
+        <rect class="cottage-wall" x="0" y="12" width="44" height="22" rx="2"/>
+        <path class="cottage-roof" d="M-4 14 L22 0 L48 14 Z"/>
+        <rect class="cottage-door" x="18" y="21" width="8" height="13" rx="1"/>
+      </g>
+      <path class="hill-near" d="M0 108 C220 96 420 104 640 110 C860 116 1020 102 1200 106 V120 H0 Z"/>
+    </svg>
+  </header>
+
+  <!-- The three stops. This bar sticks to the top on a phone, so you never lose your place. -->
+  <nav class="stops" aria-label="Stops on the visit">
+    <ol>
+      <li><button type="button" data-stop="0"><span class="num">1</span> <span class="long">A request comes in</span><span class="short">Request</span></button></li>
+      <li><button type="button" data-stop="1"><span class="num">2</span> <span class="long">Room to switch gears</span><span class="short">Switch gears</span></button></li>
+      <li><button type="button" data-stop="2"><span class="num">3</span> <span class="long">A gentle nudge</span><span class="short">Nudge</span></button></li>
+    </ol>
+  </nav>
+
+  <main id="visit" class="visit" tabindex="-1">
+
+    <!-- Declan's day. Everything here is made up. -->
+    <section class="day-panel" id="day-panel" aria-labelledby="day-title">
+      <div class="day-head">
+        <h2 id="day-title">Declan's Thursday</h2>
+        <p class="key"><span class="swatch"></span> Striped rows are switch-gears time</p>
+        <!-- Only stop 2 uses this switch. It sits right on the day, so you can watch it change. -->
+        <label class="switch" id="gears-switch" hidden>
+          <input type="checkbox" id="show-gaps" checked>
+          <span class="track" aria-hidden="true"></span>
+          Show switch-gears time
+        </label>
+      </div>
+
+      <ol class="day" id="day">
+        <li class="item"><span class="time">8:00<small>AM</small></span><div><strong>Coffee and a slow start</strong><span class="until">until 8:50</span></div></li>
+        <li class="gap"><span class="time">8:50</span><div>10 minutes to switch gears</div></li>
+        <li class="item"><span class="time">9:00</span><div><strong>Deep work: writing</strong><span class="until">until 11:50</span></div></li>
+        <li class="gap"><span class="time">11:50</span><div>10 minutes to switch gears</div></li>
+        <li class="item"><span class="time">12:00<small>PM</small></span><div><strong>Lunch and a walk</strong><span class="until">until 12:50</span></div></li>
+
+        <!-- Stop 1: Nora's request, and George's answer -->
+        <li class="moment" id="request">
+          <span class="time">12:15</span>
+          <div class="cards">
+            <div class="msg from-nora">
+              <span class="face nora" aria-hidden="true">N</span>
+              <p><b>Nora:</b> Could you grab milk on your way home from the library? No rush, just before dinner.</p>
+            </div>
+            <div class="msg from-george" id="george-card">
+              <span class="face george" aria-hidden="true">G</span>
+              <div>
+                <p><b>George:</b> Nora asked for milk before dinner. The calmest spot today is <span class="nowrap">4:40 to 5:00 PM</span>, right after the library. I'll keep 10 minutes before it to switch gears, and 10 after to settle back in.</p>
+                <div class="choices" id="request-choices">
+                  <button type="button" class="btn go" id="add-it">Add it to my day</button>
+                  <button type="button" class="btn quiet" id="not-today">Not today</button>
+                </div>
+                <p class="answer" id="request-answer" hidden></p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="gap"><span class="time">12:50</span><div>10 minutes to switch gears</div></li>
+        <li class="item"><span class="time">1:00</span><div><strong>Focus time: emails and bills</strong><span class="until">until 3:20</span></div></li>
+
+        <!-- Stop 3: a gentle nudge. Hidden until you get there. -->
+        <li class="moment" id="nudge" hidden>
+          <span class="time">2:30</span>
+          <div class="cards">
+            <div class="msg nudge-card">
+              <span class="face drop" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2 C13 7 16 10 16 13 A6 6 0 0 1 4 13 C4 10 7 7 10 2 Z"/></svg>
+              </span>
+              <div>
+                <p><b>Water break?</b> You've been focused for a while. A glass of water might feel good right now.</p>
+                <div class="choices" id="nudge-choices">
+                  <button type="button" class="btn go" data-answer="Nice. That one's for you.">Done</button>
+                  <button type="button" class="btn quiet" data-answer="Okay. I'll check back at 2:45.">In 15 minutes</button>
+                  <button type="button" class="btn quiet" data-answer="Skipped. No problem at all.">Skip today</button>
+                </div>
+                <p class="answer" id="nudge-answer" hidden></p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="gap"><span class="time">3:20</span><div>10 minutes to switch gears</div></li>
+        <li class="item"><span class="time">3:30</span><div><strong>Library: return books</strong><span class="until">until 4:30</span></div></li>
+        <li class="gap"><span class="time">4:30</span><div>10 minutes to switch gears</div></li>
+
+        <!-- The milk run only shows up if Declan says yes -->
+        <li class="item new" id="milk-run" hidden><span class="time">4:40</span><div><strong>Milk run</strong><span class="until">until 5:00, for Nora</span></div></li>
+        <li class="gap" id="milk-settle" hidden><span class="time">5:00</span><div>10 minutes to settle back in</div></li>
+
+        <li class="item"><span class="time">5:30</span><div><strong>Dinner with the family</strong><span class="until">until 6:30</span></div></li>
+      </ol>
+    </section>
+
+    <!-- The guide: what you're looking at, one stop at a time -->
+    <section class="guide" aria-labelledby="stop-title">
+      <p class="where" id="stop-count">Stop 1 of 3</p>
+      <h2 id="stop-title" tabindex="-1">A request comes in</h2>
+      <div id="stop-text"></div>
+
+      <p class="outcome" id="outcome" aria-live="polite"></p>
+
+      <div class="walk">
+        <button type="button" class="btn quiet" id="back">Back</button>
+        <button type="button" class="btn go" id="next">Next stop</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <p>© 2026 Michael Dinsmore. All rights reserved.</p>
+    <p>The Reillys are a made-up family, and every name and time on this page is invented. This page has no trackers and makes no outside requests.</p>
+    <p><a href="https://github.com/michaeldinsmore92">Find me on GitHub</a></p>
+  </footer>
+
+  <script src="townland.js"></script>
+</body>
+</html>
