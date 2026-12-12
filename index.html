@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Townland (a guided visit)</title>
-  <meta name="description" content="A short, guided visit with a made-up family, showing three ideas from Townland, a home app for autistic adults and the people they live with.">
+  <meta name="description" content="A short, guided visit with a made-up family, showing four ideas from Townland, a home app for autistic adults and the people they live with, where Python and an AI helper named George share the work.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="townland.css">
 </head>
@@ -16,7 +16,7 @@
     <div class="top-words">
       <p class="brand"><img src="favicon.svg" alt="" width="28" height="28"> Townland</p>
       <h1>A guided visit with the Reillys</h1>
-      <p class="hello">Townland is a home app I designed for autistic adults and the people they share a home with. This short visit shows three ideas from it, using a made-up family. It's a demo, not the real app... the real one stays private at home.</p>
+      <p class="hello">Townland is a home app I designed for autistic adults and the people they share a home with. Python and an AI helper named George share the work, and all of it runs privately at home. This short visit uses a made-up family to show four ideas from it. It's a demo, not the real app... but every idea in it is real.</p>
     </div>
     <svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <path class="hill-far" d="M0 70 C160 30 300 40 430 62 C560 84 700 28 860 40 C1000 50 1100 70 1200 58 V120 H0 Z"/>
@@ -31,98 +31,144 @@
     </svg>
   </header>
 
-  <!-- The three stops. This bar sticks to the top on a phone, so you never lose your place. -->
+  <!-- The four stops. This bar sticks to the top on a phone, so you never lose your place. -->
   <nav class="stops" aria-label="Stops on the visit">
     <ol>
       <li><button type="button" data-stop="0"><span class="num">1</span> <span class="long">A request comes in</span><span class="short">Request</span></button></li>
       <li><button type="button" data-stop="1"><span class="num">2</span> <span class="long">Room to switch gears</span><span class="short">Switch gears</span></button></li>
       <li><button type="button" data-stop="2"><span class="num">3</span> <span class="long">A gentle nudge</span><span class="short">Nudge</span></button></li>
+      <li><button type="button" data-stop="3"><span class="num">4</span> <span class="long">Behind the curtain</span><span class="short">Backstage</span></button></li>
     </ol>
   </nav>
 
   <main id="visit" class="visit" tabindex="-1">
 
-    <!-- Declan's day. Everything here is made up. -->
-    <section class="day-panel" id="day-panel" aria-labelledby="day-title">
-      <div class="day-head">
-        <h2 id="day-title">Declan's Thursday</h2>
-        <p class="key"><span class="swatch"></span> Striped rows are switch-gears time</p>
-        <!-- Only stop 2 uses this switch. It sits right on the day, so you can watch it change. -->
-        <label class="switch" id="gears-switch" hidden>
-          <input type="checkbox" id="show-gaps" checked>
-          <span class="track" aria-hidden="true"></span>
-          Show switch-gears time
-        </label>
-      </div>
+    <div class="left">
+      <!-- Declan's day. Everything here is made up. -->
+      <section class="day-panel" id="day-panel" aria-labelledby="day-title">
+        <div class="day-head">
+          <h2 id="day-title">Declan's Thursday</h2>
+          <p class="key"><span class="swatch"></span> Striped rows are switch-gears time</p>
+          <!-- Only stop 2 uses this switch. It sits right on the day, so you can watch it change. -->
+          <label class="switch" id="gears-switch" hidden>
+            <input type="checkbox" id="show-gaps" checked>
+            <span class="track" aria-hidden="true"></span>
+            Show switch-gears time
+          </label>
+        </div>
 
-      <ol class="day" id="day">
-        <li class="item"><span class="time">8:00<small>AM</small></span><div><strong>Coffee and a slow start</strong><span class="until">until 8:50</span></div></li>
-        <li class="gap"><span class="time">8:50</span><div>10 minutes to switch gears</div></li>
-        <li class="item"><span class="time">9:00</span><div><strong>Deep work: writing</strong><span class="until">until 11:50</span></div></li>
-        <li class="gap"><span class="time">11:50</span><div>10 minutes to switch gears</div></li>
-        <li class="item"><span class="time">12:00<small>PM</small></span><div><strong>Lunch and a walk</strong><span class="until">until 12:50</span></div></li>
+        <ol class="day" id="day">
+          <li class="item"><span class="time">8:00<small>AM</small></span><div><strong>Coffee and a slow start</strong><span class="until">until 8:50</span></div></li>
+          <li class="gap"><span class="time">8:50</span><div>10 minutes to switch gears</div></li>
+          <li class="item"><span class="time">9:00</span><div><strong>Deep work: writing</strong><span class="until">until 11:50</span></div></li>
+          <li class="gap"><span class="time">11:50</span><div>10 minutes to switch gears</div></li>
+          <li class="item"><span class="time">12:00<small>PM</small></span><div><strong>Lunch and a walk</strong><span class="until">until 12:50</span></div></li>
 
-        <!-- Stop 1: Nora's request, and George's answer -->
-        <li class="moment" id="request">
-          <span class="time">12:15</span>
-          <div class="cards">
-            <div class="msg from-nora">
-              <span class="face nora" aria-hidden="true">N</span>
-              <p><b>Nora:</b> Could you grab milk on your way home from the library? No rush, just before dinner.</p>
-            </div>
-            <div class="msg from-george" id="george-card">
-              <span class="face george" aria-hidden="true">G</span>
-              <div>
-                <p><b>George:</b> Nora asked for milk before dinner. The calmest spot today is <span class="nowrap">4:40 to 5:00 PM</span>, right after the library. I'll keep 10 minutes before it to switch gears, and 10 after to settle back in.</p>
-                <div class="choices" id="request-choices">
-                  <button type="button" class="btn go" id="add-it">Add it to my day</button>
-                  <button type="button" class="btn quiet" id="not-today">Not today</button>
+          <!-- Stop 1: Nora's request, and George's answer -->
+          <li class="moment" id="request">
+            <span class="time">12:15</span>
+            <div class="cards">
+              <div class="msg from-nora">
+                <span class="face nora" aria-hidden="true">N</span>
+                <p><b>Nora:</b> Could you grab milk on your way home from the library? No rush, just before dinner.</p>
+              </div>
+              <div class="msg from-george" id="george-card">
+                <span class="face george" aria-hidden="true">G</span>
+                <div>
+                  <p><b>George:</b> Nora asked for milk before dinner. The calmest spot today is <span class="nowrap">4:40 to 5:00 PM</span>, right after the library. I'll keep 10 minutes before it to switch gears, and 10 after to settle back in.</p>
+                  <div class="choices" id="request-choices">
+                    <button type="button" class="btn go" id="add-it">Add it to my day</button>
+                    <button type="button" class="btn quiet" id="not-today">Not today</button>
+                  </div>
+                  <p class="answer" id="request-answer" hidden></p>
                 </div>
-                <p class="answer" id="request-answer" hidden></p>
               </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="gap"><span class="time">12:50</span><div>10 minutes to switch gears</div></li>
-        <li class="item"><span class="time">1:00</span><div><strong>Focus time: emails and bills</strong><span class="until">until 3:20</span></div></li>
+          <li class="gap"><span class="time">12:50</span><div>10 minutes to switch gears</div></li>
+          <li class="item"><span class="time">1:00</span><div><strong>Focus time: emails and bills</strong><span class="until">until 3:20</span></div></li>
 
-        <!-- Stop 3: a gentle nudge. Hidden until you get there. -->
-        <li class="moment" id="nudge" hidden>
-          <span class="time">2:30</span>
-          <div class="cards">
-            <div class="msg nudge-card">
-              <span class="face drop" aria-hidden="true">
-                <svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2 C13 7 16 10 16 13 A6 6 0 0 1 4 13 C4 10 7 7 10 2 Z"/></svg>
-              </span>
-              <div>
-                <p><b>Water break?</b> You've been focused for a while. A glass of water might feel good right now.</p>
-                <div class="choices" id="nudge-choices">
-                  <button type="button" class="btn go" data-answer="Nice. That one's for you.">Done</button>
-                  <button type="button" class="btn quiet" data-answer="Okay. I'll check back at 2:45.">In 15 minutes</button>
-                  <button type="button" class="btn quiet" data-answer="Skipped. No problem at all.">Skip today</button>
+          <!-- Stop 3: a gentle nudge. Hidden until you get there. -->
+          <li class="moment" id="nudge" hidden>
+            <span class="time">2:30</span>
+            <div class="cards">
+              <div class="msg nudge-card">
+                <span class="face drop" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2 C13 7 16 10 16 13 A6 6 0 0 1 4 13 C4 10 7 7 10 2 Z"/></svg>
+                </span>
+                <div>
+                  <p><b>Water break?</b> You've been focused for a while. A glass of water might feel good right now.</p>
+                  <div class="choices" id="nudge-choices">
+                    <button type="button" class="btn go" data-answer="Nice. That one's for you.">Done</button>
+                    <button type="button" class="btn quiet" data-answer="Okay. I'll check back at 2:45.">In 15 minutes</button>
+                    <button type="button" class="btn quiet" data-answer="Skipped. No problem at all.">Skip today</button>
+                  </div>
+                  <p class="answer" id="nudge-answer" hidden></p>
                 </div>
-                <p class="answer" id="nudge-answer" hidden></p>
               </div>
             </div>
+          </li>
+
+          <li class="gap"><span class="time">3:20</span><div>10 minutes to switch gears</div></li>
+          <li class="item"><span class="time">3:30</span><div><strong>Library: return books</strong><span class="until">until 4:30</span></div></li>
+          <li class="gap"><span class="time">4:30</span><div>10 minutes to switch gears</div></li>
+
+          <!-- The milk run only shows up if Declan says yes -->
+          <li class="item new" id="milk-run" hidden><span class="time">4:40</span><div><strong>Milk run</strong><span class="until">until 5:00, for Nora</span></div></li>
+          <li class="gap" id="milk-settle" hidden><span class="time">5:00</span><div>10 minutes to settle back in</div></li>
+
+          <li class="item"><span class="time">5:30</span><div><strong>Dinner with the family</strong><span class="until">until 6:30</span></div></li>
+        </ol>
+      </section>
+
+      <!-- Stop 4: who does what. It shows the teamwork, never the recipe. -->
+      <section class="curtain" id="curtain" aria-labelledby="curtain-title" hidden>
+        <h2 id="curtain-title">Nora's milk run, behind the curtain</h2>
+        <p class="curtain-key">Three lanes, five steps. Follow the numbers.</p>
+
+        <div class="lanes">
+          <div class="lane-heads" aria-hidden="true">
+            <p class="lane-head">The Reillys<span>ask, and decide</span></p>
+            <p class="lane-head">George<span>the words</span></p>
+            <p class="lane-head">Python<span>the rules and the clock</span></p>
           </div>
-        </li>
+          <ol class="steps">
+            <li class="step in-family"><span class="n" aria-hidden="true">1</span><p><span class="tag">The Reillys' lane:</span> Nora asks Declan to grab milk before dinner.</p></li>
+            <li class="step in-words"><span class="n" aria-hidden="true">2</span><p><span class="tag">George's lane:</span> George reads her message and turns it into a plain request: milk, before dinner, about 20 minutes.</p></li>
+            <li class="step in-rules"><span class="n" aria-hidden="true">3</span><p><span class="tag">Python's lane:</span> Python checks Declan's day. It finds an open spot, adds switch-gears time on both sides, and makes sure nothing overlaps.</p></li>
+            <li class="step in-words"><span class="n" aria-hidden="true">4</span><p><span class="tag">George's lane:</span> George writes it all up for Declan in a calm, kind voice.</p></li>
+            <li class="step in-family"><span class="n" aria-hidden="true">5</span><p><span class="tag">The Reillys' lane:</span> Declan says yes, or not today. Nothing changes until he does.</p></li>
+          </ol>
+        </div>
 
-        <li class="gap"><span class="time">3:20</span><div>10 minutes to switch gears</div></li>
-        <li class="item"><span class="time">3:30</span><div><strong>Library: return books</strong><span class="until">until 4:30</span></div></li>
-        <li class="gap"><span class="time">4:30</span><div>10 minutes to switch gears</div></li>
+        <p class="motto">Python keeps the rules. George keeps the words. The person keeps the last say.</p>
 
-        <!-- The milk run only shows up if Declan says yes -->
-        <li class="item new" id="milk-run" hidden><span class="time">4:40</span><div><strong>Milk run</strong><span class="until">until 5:00, for Nora</span></div></li>
-        <li class="gap" id="milk-settle" hidden><span class="time">5:00</span><div>10 minutes to settle back in</div></li>
+        <div class="walk-steps">
+          <button type="button" class="btn go" id="walk-button">Walk me through it</button>
+          <p class="walk-note" id="walk-note" aria-live="polite"></p>
+        </div>
 
-        <li class="item"><span class="time">5:30</span><div><strong>Dinner with the family</strong><span class="until">until 6:30</span></div></li>
-      </ol>
-    </section>
+        <ul class="promises">
+          <li>
+            <span class="face icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11 L12 4 L21 11"/><path d="M5 10 V20 H19 V10"/><path d="M10 20 V14 H14 V20"/></svg>
+            </span>
+            <p>Everything runs privately at home, George included.</p>
+          </li>
+          <li>
+            <span class="face icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 8 H19 L15.5 4.5"/><path d="M20 16 H5 L8.5 19.5"/></svg>
+            </span>
+            <p>You choose the AI model George runs on, and you can swap it for a different one any time. Python's rules stay exactly the same.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
 
     <!-- The guide: what you're looking at, one stop at a time -->
     <section class="guide" aria-labelledby="stop-title">
-      <p class="where" id="stop-count">Stop 1 of 3</p>
+      <p class="where" id="stop-count">Stop 1 of 4</p>
       <h2 id="stop-title" tabindex="-1">A request comes in</h2>
       <div id="stop-text"></div>
 
